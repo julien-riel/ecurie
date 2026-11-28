@@ -22,6 +22,7 @@ id: sam3
 name: SAM 3 (segmentation par concept)
 capability: image-segment
 family: sam3
+strengths: [text-prompt]
 vendor: Meta AI
 license: other
 license_class: unknown

@@ -240,6 +240,29 @@ async def test_ecurie_catalog_rend_le_contrat_dune_capacite_sur_demande(parc, se
     assert payload["variants"][0]["ready"] is True
 
 
+async def test_le_detail_rend_les_forces_du_modele_et_sa_latence_mesuree(depot, serveur_factory):
+    """Deux modèles d'un même contrat : l'agent lit ce qui les distingue."""
+    depot.capability("image-upscale").env("mflux")
+    depot.model("fidele", capability="image-upscale", runtime="mflux", strengths=["faithful"])
+    depot.model(
+        "inventif",
+        capability="image-upscale",
+        runtime="mflux",
+        strengths=["generative"],
+        incumbent=False,
+        status="candidate",
+    )
+    serveur, _, _ = serveur_factory(depot)
+    async with Client(serveur) as client:
+        détail = charge(
+            await client.call_tool(catalogue.CATALOGUE_OUTIL, {"capability": "image-upscale"})
+        )
+
+    forces = {v["ref"]: v.get("strengths") for v in détail["variants"]}
+    assert forces == {"fidele@essai": ["faithful"], "inventif@essai": ["generative"]}
+    assert détail["domain"] == "image"
+
+
 async def test_la_progression_du_job_atteint_le_client(parc, serveur_factory):
     """La progression traverse la frontière fil du job → boucle du transport.
 

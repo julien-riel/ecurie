@@ -96,8 +96,10 @@ def declarer(contexte: Contexte, textes: dict[str, dict], annotations) -> list[t
                     "variant": {
                         "type": "string",
                         "description": "Force a specific variant, as model@variant. Écurie "
-                        "picks one on its own; pass this only to take up a 'variant' option "
-                        "from a refused admission.",
+                        "picks one on its own; pass this to take up a 'variant' option from a "
+                        "refused admission, or when ecurie_catalog lists a variant whose "
+                        "'strengths' match the task (e.g. 'faithful' to upscale a screenshot "
+                        "without inventing characters).",
                     },
                 },
             },
@@ -236,8 +238,14 @@ def _detail(contexte: Contexte, registry, identifiant: str) -> dict[str, Any]:
             "incumbent": bool(model.incumbent),
             "status": model.status,
         }
+        if model.strengths:
+            # Un fait de périmètre, jamais un rang : c'est ce qui permet à un agent
+            # de forcer le variant qui convient sans croire qu'il prend « le meilleur ».
+            entrée["strengths"] = list(model.strengths)
         if variant.profile is not None:
             entrée["peak_bytes"] = variant.profile.peak_unified_memory_bytes
+            if variant.profile.latency_ms_p50 is not None:
+                entrée["latency_ms_p50"] = variant.profile.latency_ms_p50
             entrée["measured_on"] = variant.profile.measured_on
         if not état.ready:
             entrée["blockers"] = list(état.blockers)

@@ -10,6 +10,7 @@ id: swin2sr
 name: Swin2SR
 capability: image-upscale
 family: swin2sr
+strengths: [faithful]
 vendor: Marcos V. Conde et al.
 license: apache-2.0
 license_class: permissive

@@ -24,6 +24,7 @@ id: minimax-h3
 name: MiniMax-H3 (texte vers vidéo sonorisée)
 capability: text-to-video
 family: minimax-h3
+strengths: [sound]
 vendor: MiniMax
 license: minimax-h3-community-license
 license_class: restricted     # restrictions territoriales, y compris sur les sorties

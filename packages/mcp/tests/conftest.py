@@ -86,6 +86,7 @@ def depot(tmp_path: Path):
             incumbent: bool = True,
             status: str = "active",
             variant_id: str = "essai",
+            strengths: list[str] | None = None,
         ) -> "Depot":
             variant: dict = {
                 "id": variant_id,
@@ -117,6 +118,8 @@ def depot(tmp_path: Path):
                 "incumbent": incumbent,
                 "variants": [variant],
             }
+            if strengths:
+                document["strengths"] = strengths
             (self.root / "registry" / "models" / f"{model_id}.yaml").write_text(
                 yaml.safe_dump(document, sort_keys=False, allow_unicode=True)
             )
