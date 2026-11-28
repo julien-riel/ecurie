@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "image-matting",
   "title": "Détourage d'image",
+  "domain": "image",
   "description": "Isole le sujet d'une image et rend son canal alpha. C'est le chaînon qui manque entre une photo et une reconstruction 3D : le pipeline image vers maillage recadre sur l'alpha, et une image opaque le prive de sa seule indication de silhouette.",
   "input": {
     "type": "object",

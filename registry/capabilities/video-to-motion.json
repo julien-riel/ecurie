@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "video-to-motion",
   "title": "Vidéo vers trajectoires articulaires",
+  "domain": "video",
   "description": "Suit une personne filmée et rend la position de ses articulations, image par image, en trois dimensions. Le titre ne dit pas « capture de mouvement » à dessein : aucun modèle de cette chaîne ne produit de rotations d'os, et un fichier d'animation demande des rotations. Ce qui est mesuré ici, ce sont des points.",
   "input": {
     "type": "object",

@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "time-series-forecast",
   "title": "Prévision de série temporelle",
+  "domain": "science",
   "description": "Prolonge une ou plusieurs séries observées sur un horizon demandé, et rend non pas une trajectoire mais un éventail de quantiles : la médiane dit ce qui est attendu, l'écart entre les quantiles bas et hauts dit ce que le modèle ne sait pas. La prévision est zéro-shot — rien n'est entraîné sur les données fournies, et rien n'en est conservé. Ce que cette capacité ne fait pas : elle n'explique aucune cause, elle ne détecte pas les anomalies, et elle ne comble pas les trous d'un relevé pour vous — un horodatage manquant est traité comme une valeur inconnue, jamais comme un pas qui n'aurait pas existé.",
   "input": {
     "type": "object",

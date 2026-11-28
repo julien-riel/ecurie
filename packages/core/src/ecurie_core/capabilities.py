@@ -56,6 +56,16 @@ class CapabilityContract:
         return list(self.input_schema.get("required") or [])
 
     @property
+    def domain(self) -> str | None:
+        """Le domaine où un agent cherche cette capacité (`speech`, `image`…).
+
+        Il regroupe sans rien décider : ni exclusion, ni ouverture. Le schéma
+        l'exige, mais un contrat invalide reste chargeable pour être signalé —
+        d'où `None` plutôt qu'une exception.
+        """
+        return self.document.get("domain") or None
+
+    @property
     def human_subject(self) -> str | None:
         """Ce que la capacité fait d'une personne réelle, ou None.
 

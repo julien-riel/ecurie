@@ -1,6 +1,7 @@
 {
   "id": "document-to-text",
   "title": "Lecture de document (OCR)",
+  "domain": "image",
   "description": "Transcrit une page en respectant sa mise en forme — colonnes, tableaux, champs de formulaire. Ce n'est pas décrire une image : on attend ici ce qui est écrit, au mot près.",
   "input": {
     "type": "object",

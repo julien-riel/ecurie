@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "face-detect",
   "title": "Détection de visages",
+  "domain": "face",
   "description": "Trouve les visages d'une image et rend, pour chacun, une boîte et les cinq points d'ancrage — les deux yeux, le nez, les deux coins de la bouche. Ce qui la sépare de la détection d'objets n'est pas le sujet mais la sortie : ces cinq points définissent la transformation qui redresse un visage, et toutes les autres capacités de la famille la consomment. Un détecteur généraliste qui rendrait une boîte étiquetée « personne » ne permettrait ni de recadrer, ni d'aligner, ni de comparer.",
   "human_subject": "analyzes",
   "input": {

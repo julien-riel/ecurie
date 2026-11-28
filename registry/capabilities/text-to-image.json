@@ -1,6 +1,7 @@
 {
   "id": "text-to-image",
   "title": "Texte vers image",
+  "domain": "image",
   "description": "Produit une image à partir d'une description. Le format et le nombre de pas font le coût, et le coût suit le produit largeur × hauteur × pas.",
   "input": {
     "type": "object",

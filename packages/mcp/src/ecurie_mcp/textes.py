@@ -358,8 +358,9 @@ META_TEXTES: dict[str, dict] = {
     CATALOGUE_OUTIL: {
         "title": "Browse capabilities",
         "description": (
-            "List every capability this machine declares, whether each can run right now, "
-            "and which have a dedicated tool in this session. Pass a capability id to get "
+            "List every capability this machine declares, its domain (speech, image, "
+            "video, text…), whether each can run right now, and which have a dedicated "
+            "tool in this session. Pass a domain to narrow the list, or a capability id to get "
             "its input schema, its variants and their measured memory peaks — do that "
             "before calling ecurie_run on it."
         ),

@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "face-gaze",
   "title": "Direction du regard",
+  "domain": "face",
   "description": "Rend la direction dans laquelle les yeux pointent, en deux angles — tangage et lacet, en degrés, relatifs à la caméra. À distinguer de l'orientation de la tête, qu'un autre contrat mesure : une tête de face avec l'œil en coin donne un lacet de tête nul et un lacet de regard franc, et confondre les deux fait dire à la mesure l'inverse de ce qui se passe. La mesure porte sur le visage entier et non sur les yeux découpés : c'est la pose de la tête qui donne au réseau son référentiel.",
   "human_subject": "analyzes",
   "input": {

@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "face-headpose",
   "title": "Orientation de la tête",
+  "domain": "face",
   "description": "Rend les trois angles d'une tête — tangage, lacet, roulis — en degrés. C'est où la tête pointe, et non où les yeux regardent : quelqu'un peut avoir la tête de face et l'œil ailleurs, ce que `face-gaze` mesure séparément. La convention est celle des trois rotations successives ; leur signe dépend du modèle, et le contrat le fixe pour tous : tangage positif quand le menton monte, lacet positif quand le sujet tourne vers sa gauche, roulis positif quand la tête penche vers son épaule droite.",
   "human_subject": "analyzes",
   "input": {

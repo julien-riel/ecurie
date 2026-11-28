@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "image-upscale",
   "title": "Agrandissement d'image",
+  "domain": "image",
   "description": "Augmente la définition d'une image sans en changer le contenu. C'est ce qui rend utilisable la sortie d'un générateur qui travaille en 1024 : la contrainte est de restituer du détail plausible sans inventer d'objet.",
   "input": {
     "type": "object",

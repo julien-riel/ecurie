@@ -1,6 +1,7 @@
 {
   "id": "audio-separation",
   "title": "Séparation de pistes audio",
+  "domain": "audio",
   "description": "Découpe un mélange en pistes — voix, basse, batterie, reste. Elle suppose de la musique, là où le débruitage suppose une voix dans du bruit.",
   "input": {
     "type": "object",

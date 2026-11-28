@@ -4,7 +4,7 @@
   "title": "Contrat de capacité Écurie",
   "description": "Schémas d'entrée et de sortie d'une capacité. Tous les modèles d'une même capacité sont interchangeables derrière ce contrat : c'est lui qui engendre le formulaire de l'UI et qui rend la confrontation A/B et le chaînage vérifiables.",
   "type": "object",
-  "required": ["id", "title", "input", "output"],
+  "required": ["id", "title", "domain", "input", "output"],
   "additionalProperties": false,
   "properties": {
     "$schema": { "type": "string", "description": "Facultatif. Référence à ce méta-schéma." },
@@ -16,6 +16,11 @@
     "title": {
       "type": "string",
       "description": "Libellé affiché dans l'UI, en français."
+    },
+    "domain": {
+      "type": "string",
+      "enum": ["speech", "audio", "image", "video", "face", "3d", "text", "geo", "science", "robotics"],
+      "description": "Le domaine où un agent cherche cette capacité : ce qu'elle reçoit ou rend de plus parlant, pas une famille de modèles. Regroupe sans rien décider — l'exclusion par défaut est l'affaire de `human_subject`, l'opt-in celle des familles d'`ecurie_mcp.catalogue`. Un seul domaine par capacité : `talking-head` rend une vidéo et range sous `video`, `document-to-text` lit une image ou un PDF et range sous `image`. Sert à `ecurie_catalog`, qui sinon rend une liste plate de plus de quarante identifiants."
     },
     "description": {
       "type": "string",

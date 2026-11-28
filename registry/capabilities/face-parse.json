@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "face-parse",
   "title": "Régions du visage",
+  "domain": "face",
   "description": "Découpe un visage en ses parties nommées — peau, sourcils, yeux, nez, lèvres, oreilles, cheveux, cou, lunettes — et rend une carte où chaque pixel porte le numéro de sa région. Ce qui la sépare de la segmentation guidée n'est pas la finesse mais la désignation : `image-segment` découpe ce qu'on lui montre ou ce qu'on lui nomme, une région à la fois ; ici le vocabulaire est fixé d'avance et tout le visage est étiqueté d'un coup. Personne ne demande « la lèvre supérieure » : on demande le découpage, et il vient entier.",
   "human_subject": "analyzes",
   "input": {

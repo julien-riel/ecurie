@@ -1,6 +1,7 @@
 {
   "id": "text-to-video",
   "title": "Texte vers vidéo",
+  "domain": "video",
   "description": "Produit une séquence animée à partir d'une consigne. Le nombre d'images demandé multiplie tout — la durée du calcul comme la mémoire. Certains modèles produisent en plus une bande-son synchronisée ; elle est alors dans la vidéo, et le champ `audio` en donne une copie séparée.",
   "input": {
     "type": "object",

@@ -69,6 +69,7 @@ CAPACITÉS_DU_DÉPÔT = [
 TEXT_TO_MESH = {
     "id": "text-to-mesh",
     "title": "Texte vers maillage 3D",
+    "domain": "3d",
     "composite": True,
     "input": {
         "type": "object",

@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "translation",
   "title": "Traduction",
+  "domain": "text",
   "description": "Traduit un texte d'une langue vers une autre. Contrat distinct de la génération de texte, et pour une raison qui se paie au v0.5 : une traduction a une référence, donc une métrique automatique — là où une réponse libre n'a que des juges.",
   "input": {
     "type": "object",

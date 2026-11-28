@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "speaker-diarization",
   "title": "Qui parle quand",
+  "domain": "speech",
   "description": "Découpe un enregistrement en tours de parole et attribue chacun à un locuteur. Elle ne transcrit rien : elle dit qui parle et à quel moment, ce que la transcription seule ne sait pas faire même quand elle rend des horodatages.",
   "input": {
     "type": "object",

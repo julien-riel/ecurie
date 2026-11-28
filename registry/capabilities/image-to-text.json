@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "image-to-text",
   "title": "Description d'image",
+  "domain": "image",
   "description": "Décrit une image, ou répond à une question sur elle. À ne pas confondre avec la lecture de document, qui transcrit ce qui est écrit : ici on demande au modèle ce qu'il voit, pas ce qui est imprimé.",
   "input": {
     "type": "object",

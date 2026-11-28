@@ -22,6 +22,7 @@ sans lui, la réponse est « inconnu » et porte la commande qui la remplit.
 """
 
 import json
+from collections import Counter
 from dataclasses import asdict
 from typing import TYPE_CHECKING, Any
 
@@ -61,6 +62,13 @@ def declarer(contexte: Contexte, textes: dict[str, dict], annotations) -> list[t
                         "type": "boolean",
                         "default": False,
                         "description": "List only capabilities that can run right now.",
+                    },
+                    "domain": {
+                        "type": "string",
+                        "enum": _domaines(contexte),
+                        "description": "List only the capabilities of this domain. The full "
+                        "list ends with a count per domain, so one call is enough to see "
+                        "where to look.",
                     },
                 },
             },
@@ -148,13 +156,23 @@ def catalogue_reponse(servi: "Serveur", arguments: dict[str, Any]) -> dict[str, 
 
     ouvertes = catalogue.capacites_ouvertes(registry, contexte.exposition.familles)
     ready_only = bool(arguments.get("ready_only"))
+    domaine = arguments.get("domain")
+    connus = _domaines(contexte)
+    if domaine and domaine not in connus:
+        # Même faute qu'une capacité inconnue, même forme de réponse : la liste
+        # de ce qui existe, pour que l'agent corrige sans deviner.
+        return {"error": "unknown_domain", "domain": domaine, "known": connus}
     lignes: list[dict[str, Any]] = []
     for identifiant in sorted(registry.capabilities):
+        contract = registry.capabilities[identifiant]
+        if domaine and contract.domain != domaine:
+            continue
         retenu = choisir_dans(contexte, identifiant)
         if ready_only and retenu is None:
             continue
         ligne: dict[str, Any] = {
             "capability": identifiant,
+            "domain": contract.domain,
             "ready": retenu is not None,
             "models": sum(
                 1 for m in registry.models.values() if m.capability == identifiant
@@ -167,12 +185,26 @@ def catalogue_reponse(servi: "Serveur", arguments: dict[str, Any]) -> dict[str, 
             ligne["excluded"] = "human_subject"
         lignes.append(ligne)
 
-    return {
-        "capabilities": lignes,
+    réponse: dict[str, Any] = {"capabilities": lignes}
+    if not domaine:
+        # Le décompte vient après la liste filtrée par `ready_only` : il dit où
+        # chercher parmi ce qui a été rendu, pas parmi ce que le registre déclare.
+        réponse["domains"] = dict(Counter(ligne["domain"] for ligne in lignes).most_common())
+    return réponse | {
         "note": "Capabilities with a 'tool' key have a dedicated tool in this session. "
         "The rest run through ecurie_run. Call this tool with a capability id to get "
         "its input schema before running it.",
     }
+
+
+def _domaines(contexte: Contexte) -> list[str]:
+    """Les domaines que le registre emploie, triés — pas l'énumération du schéma.
+
+    Proposer à l'agent un domaine qu'aucune capacité ne porte lui ferait payer un
+    appel pour une liste vide.
+    """
+    registry = contexte.registry()
+    return sorted({c.domain for c in registry.capabilities.values() if c.domain})
 
 
 def _detail(contexte: Contexte, registry, identifiant: str) -> dict[str, Any]:
@@ -217,6 +249,7 @@ def _detail(contexte: Contexte, registry, identifiant: str) -> dict[str, Any]:
             contract, retenu.variant if retenu else None
         ),
         "output_schema": schemas.sans_extensions(contract.output_schema),
+        "domain": contract.domain,
         "human_subject": contract.human_subject,
         "variants": variants,
     }

@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "image-embed",
   "title": "Empreinte visuelle d'image",
+  "domain": "image",
   "description": "Une image entière vers un vecteur, tel que deux prises de la même pièce donnent deux vecteurs proches. Aucun redressement, aucune détection en amont : c'est ce qui la sépare de `face-embed`, qui aligne sur cinq points d'ancrage avant d'encoder — une pièce mécanique n'a pas cinq points d'ancrage. Elle ne cherche rien : elle rend un vecteur par job, et le cosinus entre deux images quand on lui en donne deux ; une recherche par similarité demanderait un index, que le parc n'a pas. Comme `face-embed`, elle ne se compare qu'à elle-même : deux modèles de cette capacité produisent des vecteurs qui n'appartiennent pas au même espace, et la confrontation A/B porte sur les rangs, jamais sur les valeurs. Le prétraitement fait partie du contrat et non de l'adaptateur : l'image est composée sur **fond blanc opaque** avant d'être encodée. Sans cette règle écrite ici, un PNG à canal alpha se lit de deux façons — les assets du dépôt ont des canaux RGB nuls sous leur alpha, si bien qu'un `convert(\"RGB\")` naïf sert la silhouette sur fond noir et change les rangs d'une comparaison.",
   "input": {
     "type": "object",
