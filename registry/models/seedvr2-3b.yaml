@@ -18,6 +18,7 @@ id: seedvr2-3b
 name: SeedVR2 3B (agrandissement par diffusion)
 capability: image-upscale
 family: seedvr2
+strengths: [generative]
 vendor: ByteDance Seed
 license: apache-2.0
 license_class: permissive

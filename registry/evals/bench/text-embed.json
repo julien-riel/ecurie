@@ -1,0 +1,63 @@
+{
+  "capability": "text-embed",
+  "version": 1,
+  "description": "Charge type du banc d'essai. Un passage seul, puis huit passages avec une requête, puis les seize passages encodés comme des requêtes — `texts_are_queries`, qui fait porter la consigne à chacun. Le pic suit la longueur du plus long passage soumis, pas le nombre de passages : l'adaptateur encode un passage par passe avant, sans remplissage. Aucun `scaling_parameter` n'est donc déclaré ; c'est la latence qui suit le nombre de passages. Les cas ne changent jamais : une charge modifiée détruit la comparabilité de toutes les mesures antérieures.",
+  "provenance": "Les seize passages ont été rédigés pour cette charge le 28 novembre 2026 : des faits de culture générale, sans citation d'aucune source, et aucun ne désigne une personne. Ils ne sont repris de nulle part et n'appellent aucune attribution.",
+  "cases": [
+    {
+      "id": "un-passage",
+      "input": {
+        "texts": [
+          "Le pont Jacques-Cartier relie Montréal à Longueuil depuis 1930. Sa structure d'acier en porte-à-faux enjambe le fleuve Saint-Laurent et l'île Sainte-Hélène."
+        ],
+        "max_tokens": 512,
+        "normalize": true
+      }
+    },
+    {
+      "id": "huit-passages-requete",
+      "input": {
+        "texts": [
+          "Le pont Jacques-Cartier relie Montréal à Longueuil depuis 1930. Sa structure d'acier en porte-à-faux enjambe le fleuve Saint-Laurent et l'île Sainte-Hélène.",
+          "La photosynthèse transforme l'énergie lumineuse en énergie chimique. Les chloroplastes captent le dioxyde de carbone et rejettent de l'oxygène.",
+          "Un tarif douanier est une taxe prélevée sur les marchandises importées. Il renchérit les produits étrangers et protège, au moins à court terme, les producteurs nationaux.",
+          "Le sirop d'érable s'obtient en faisant bouillir la sève récoltée au printemps. Il faut environ quarante litres de sève pour produire un litre de sirop.",
+          "Les réseaux de neurones convolutifs appliquent des filtres appris à des fenêtres locales d'une image. Ils ont dominé la vision par ordinateur pendant la décennie 2010.",
+          "La marée résulte de l'attraction de la Lune et du Soleil sur les océans. Dans la baie de Fundy, l'écart entre la marée haute et la marée basse dépasse quinze mètres.",
+          "Un bail résidentiel au Québec se renouvelle de plein droit à son échéance. Le locataire qui veut partir doit en aviser le propriétaire dans les délais prévus par le Code civil.",
+          "Le vélo d'hiver demande des pneus cloutés et un entretien plus fréquent de la chaîne. Le sel de déglaçage accélère la corrosion des pièces métalliques."
+        ],
+        "query": "Combien de sève faut-il pour faire du sirop d'érable ?",
+        "max_tokens": 512,
+        "normalize": true
+      }
+    },
+    {
+      "id": "seize-requetes",
+      "input": {
+        "texts": [
+          "Le pont Jacques-Cartier relie Montréal à Longueuil depuis 1930. Sa structure d'acier en porte-à-faux enjambe le fleuve Saint-Laurent et l'île Sainte-Hélène.",
+          "La photosynthèse transforme l'énergie lumineuse en énergie chimique. Les chloroplastes captent le dioxyde de carbone et rejettent de l'oxygène.",
+          "Un tarif douanier est une taxe prélevée sur les marchandises importées. Il renchérit les produits étrangers et protège, au moins à court terme, les producteurs nationaux.",
+          "Le sirop d'érable s'obtient en faisant bouillir la sève récoltée au printemps. Il faut environ quarante litres de sève pour produire un litre de sirop.",
+          "Les réseaux de neurones convolutifs appliquent des filtres appris à des fenêtres locales d'une image. Ils ont dominé la vision par ordinateur pendant la décennie 2010.",
+          "La marée résulte de l'attraction de la Lune et du Soleil sur les océans. Dans la baie de Fundy, l'écart entre la marée haute et la marée basse dépasse quinze mètres.",
+          "Un bail résidentiel au Québec se renouvelle de plein droit à son échéance. Le locataire qui veut partir doit en aviser le propriétaire dans les délais prévus par le Code civil.",
+          "Le vélo d'hiver demande des pneus cloutés et un entretien plus fréquent de la chaîne. Le sel de déglaçage accélère la corrosion des pièces métalliques.",
+          "La fermentation lactique acidifie le chou et le conserve des mois sans réfrigération. Les bactéries consomment les sucres et produisent de l'acide lactique.",
+          "Le télescope James Webb observe dans l'infrarouge depuis le point de Lagrange L2. Son miroir principal mesure six mètres et demi de diamètre.",
+          "Une hypothèque à taux variable suit le taux directeur de la banque centrale. Quand celui-ci monte, la part d'intérêt des versements augmente.",
+          "Le hockey sur glace se joue à six contre six, gardiens compris. Une partie régulière comporte trois périodes de vingt minutes.",
+          "Le compostage domestique transforme les restes de table en terreau. Il demande un équilibre entre matières vertes, riches en azote, et matières brunes, riches en carbone.",
+          "L'aurore boréale naît de particules solaires guidées par le champ magnétique terrestre. Elles excitent l'oxygène et l'azote de la haute atmosphère, qui émettent de la lumière.",
+          "Un compilateur traduit un programme écrit dans un langage de haut niveau en instructions machine. Il vérifie la syntaxe et les types avant de produire le code exécutable.",
+          "La poutine est née dans le Centre-du-Québec dans les années 1950. Elle associe des frites, du fromage en grains et une sauce brune."
+        ],
+        "texts_are_queries": true,
+        "instruction": "Retrieve passages on the same topic",
+        "max_tokens": 512,
+        "normalize": true
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "face-landmark",
   "title": "Points clés du visage",
+  "domain": "face",
   "description": "Rend la géométrie fine d'un visage : plusieurs dizaines à plusieurs centaines de points le long du contour, des sourcils, des paupières, du nez et des lèvres. `face-detect` en rend cinq, qui suffisent à redresser un visage et à rien d'autre ; ceux-ci décrivent sa forme, et c'est ce qui permet de suivre une paupière qui se ferme ou une bouche qui s'ouvre. Le nombre de points appartient au modèle et non à la demande : 68, 98, 106 ou 468 ne sont pas des réglages d'une même chose, ce sont des conventions d'annotation différentes, et l'indice 33 ne désigne pas le même endroit de l'une à l'autre.",
   "human_subject": "analyzes",
   "input": {

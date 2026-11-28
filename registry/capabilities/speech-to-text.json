@@ -1,6 +1,7 @@
 {
   "id": "speech-to-text",
   "title": "Transcription de la parole",
+  "domain": "speech",
   "description": "Transcrit ce qui est dit dans un enregistrement. Elle rend des mots et rien d'autre : qui parle relève de la diarisation, ce qu'on entend d'autre que de la parole relève de la compréhension audio.",
   "input": {
     "type": "object",

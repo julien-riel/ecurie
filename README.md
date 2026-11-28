@@ -2,7 +2,7 @@
 
 **Never-swap multimodal inference for Apple Silicon** — local eyes, ears and a
 voice for your coding agent, memory-safe by profiles a bench measured rather
-than guessed. `ecurie mcp` serves twelve of its 42 capability contracts as MCP
+than guessed. `ecurie mcp` serves twelve of its 44 capability contracts as MCP
 tools, alongside a CLI and a local HTTP API. What **v1.0** still owes is the
 PyPI package, borrowed profiles that label themselves, and a quickstart proven
 on a machine that is not this one.
@@ -66,7 +66,7 @@ cost the local model of the reading below:
 - **Making** — `text-to-image`, `image-to-image`, `image-upscale`
 - **Forecasting** — `time-series-forecast`
 
-Plus three meta-tools, always present: `ecurie_catalog` (discover all 42
+Plus three meta-tools, always present: `ecurie_catalog` (discover all 44
 contracts and installed models), `ecurie_run` (invoke any capability by its
 contract — the escape hatch), `ecurie_status` (residents, Metal budget, disk
 accounting — read-only).

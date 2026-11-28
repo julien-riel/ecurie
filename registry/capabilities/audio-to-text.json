@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "audio-to-text",
   "title": "Compréhension audio",
+  "domain": "audio",
   "description": "Répond à une question sur un enregistrement : ce qu'on y entend, l'émotion d'une voix, l'instrument qui joue, le résumé d'une réunion. C'est à la transcription ce que la description d'image est à la lecture de document — on demande au modèle ce qu'il entend, pas de recopier ce qui est dit.",
   "input": {
     "type": "object",

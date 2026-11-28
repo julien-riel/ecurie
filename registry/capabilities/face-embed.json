@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "face-embed",
   "title": "Empreinte d'identité faciale",
+  "domain": "face",
   "description": "Redresse un visage sur ses cinq points d'ancrage et rend un vecteur, tel que deux photos d'une même personne donnent deux vecteurs proches. C'est la reconnaissance faciale : la sortie ne décrit pas une image, elle désigne quelqu'un. Elle ne se compare qu'à elle-même — deux modèles de cette capacité produisent des vecteurs de même longueur qui ne veulent pas dire la même chose, et un cosinus entre les deux ne signifie rien. La confrontation A/B porte donc sur les rangs, jamais sur les valeurs.",
   "human_subject": "identifies",
   "input": {

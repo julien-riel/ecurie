@@ -100,6 +100,11 @@ WORKER_MODULES_BY_CAPABILITY = {
     # appeler un outil attend du JSON validable.
     ("mlx-lm", "translation"): "ecurie_runtime.workers.mlx_lm_translate",
     ("mlx-lm", "tool-use"): "ecurie_runtime.workers.mlx_lm_tools",
+    # Les deux emplois de `mlx-lm` qui ne génèrent rien : l'état caché du dernier
+    # jeton pour un vecteur, deux logits du dernier jeton pour un score. Mêmes
+    # chargement et mesure que la génération, d'où le même runtime.
+    ("mlx-lm", "text-embed"): "ecurie_runtime.workers.mlx_lm_embed",
+    ("mlx-lm", "rerank"): "ecurie_runtime.workers.mlx_lm_rerank",
     # Les mêmes trois capacités, servies par le moteur de mlx-vlm. Un modèle
     # vision-langage est d'abord un modèle de langue, et les familles récentes
     # n'arrivent plus que sous cette forme : Qwen3.6 écrit, traduit et appelle

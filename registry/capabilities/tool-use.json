@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "tool-use",
   "title": "Appel d'outils",
+  "domain": "text",
   "description": "Choisir le bon outil parmi ceux qu'on lui déclare, et en remplir les arguments. C'est ce qui décide si un modèle est utilisable dans un harnais : une réponse juste mais mal formée ne s'exécute pas, et une réponse bien formée qui appelle le mauvais outil s'exécute — ce qui est pire. Écurie n'exécute AUCUN outil déclaré ici, et ne le fera pas : elle juge le choix et le remplissage, pas leur effet. La boucle d'agent est hors périmètre (ARCHITECTURE.md §11).",
   "input": {
     "type": "object",

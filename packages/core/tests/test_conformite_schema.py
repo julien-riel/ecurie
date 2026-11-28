@@ -141,6 +141,12 @@ CAS = [
         muté(extra_sources=[{"kind": "huggingface", "repo": "o/n", "priorité": 2}]),
         False,
     ),
+    # `strengths` vit au modèle, pas au variant : une quantification ne donne
+    # pas à un modèle une compétence que ses poids d'origine n'ont pas.
+    ("forces déclarées", make_manifest() | {"strengths": ["code", "sound"]}, True),
+    ("force hors vocabulaire", make_manifest() | {"strengths": ["best"]}, False),
+    ("force répétée", make_manifest() | {"strengths": ["code", "code"]}, False),
+    ("force au variant", muté(strengths=["code"]), False),
 ]
 
 

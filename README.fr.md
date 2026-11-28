@@ -3,7 +3,7 @@
 **L'inférence multimodale qui ne swappe jamais, sur Apple Silicon** — des yeux,
 des oreilles et une voix locales pour votre agent de code, protégés par des
 profils mémoire mesurés au banc plutôt qu'estimés. `ecurie mcp` sert douze de
-ses 42 contrats de capacité en outils MCP, à côté d'une CLI et d'une API HTTP
+ses 44 contrats de capacité en outils MCP, à côté d'une CLI et d'une API HTTP
 locale. Ce que **v1.0** doit encore : le paquet PyPI, des profils empruntés qui
 se disent tels, et un démarrage éprouvé sur une machine qui n'est pas celle-ci.
 
@@ -56,7 +56,7 @@ exposées en outils MCP engendrés de leurs contrats typés
 - **Produire** — `text-to-image`, `image-to-image`, `image-upscale`
 - **Prévoir** — `time-series-forecast`
 
-Plus trois méta-outils toujours présents : `ecurie_catalog` (découvrir les 42
+Plus trois méta-outils toujours présents : `ecurie_catalog` (découvrir les 44
 contrats et les modèles installés), `ecurie_run` (l'échappatoire : n'importe
 quelle capacité par son contrat), `ecurie_status` (résidents, budget Metal,
 comptabilité disque — lecture seule).

@@ -1,0 +1,81 @@
+{
+  "$schema": "../schema/capability.schema.json",
+  "id": "text-embed",
+  "title": "Empreinte sémantique de texte",
+  "domain": "text",
+  "description": "Des passages de texte vers des vecteurs, tels que deux passages qui disent la même chose donnent deux vecteurs proches, même sans un mot en commun. C'est la brique de toute recherche dans des documents : on encode les passages une fois, on encode la question, on compare. Le contrat est **asymétrique**, parce que les modèles de cette famille le sont : une requête est encodée avec une consigne qui décrit la tâche, un passage sans consigne, et encoder une requête comme un passage dégrade le classement sans rien signaler. Il ne cherche rien de lui-même : il rend les vecteurs des textes reçus et, si on lui donne `query`, le cosinus de cette requête avec chacun — une petite recherche sur ce qu'on lui confie, pas un index. Comme `image-embed`, il ne se compare qu'à lui-même : deux modèles de cette capacité produisent des vecteurs qui n'appartiennent pas au même espace, et la confrontation A/B porte sur les rangs, jamais sur les valeurs. Pour un classement fin d'une poignée de candidats, `rerank` lit chaque paire en entier et fait mieux, à un coût par document.",
+  "input": {
+    "type": "object",
+    "required": ["texts"],
+    "additionalProperties": false,
+    "properties": {
+      "texts": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 64,
+        "items": { "type": "string", "minLength": 1 },
+        "description": "Les passages à encoder, dans l'ordre : les vecteurs et les similarités rendus suivent cet ordre. Plusieurs par job, parce qu'un appel par passage ferait payer à l'agent un aller-retour par paragraphe d'un document."
+      },
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "x-ui": "textarea",
+        "description": "Requête facultative. Fournie, elle est encodée avec la consigne et le job rend son cosinus avec chaque passage — de quoi trouver le bon paragraphe sans index."
+      },
+      "instruction": {
+        "type": "string",
+        "x-ui": "textarea",
+        "description": "La tâche, en une phrase, préfixée à la requête et jamais aux passages : « Retrouver les passages qui répondent à la question ». Vide = la consigne par défaut du variant. Changer de consigne change les vecteurs de requête : deux requêtes encodées sous deux consignes ne se comparent pas."
+      },
+      "texts_are_queries": {
+        "type": "boolean",
+        "default": false,
+        "description": "Encoder aussi les passages avec la consigne. Pour une tâche symétrique — regrouper des phrases, repérer des doublons — où il n'y a pas de requête d'un côté et de documents de l'autre. Faux par défaut : c'est la recherche qui est le cas courant."
+      },
+      "max_tokens": {
+        "type": "integer",
+        "minimum": 32,
+        "maximum": 8192,
+        "default": 512,
+        "x-ui": "slider",
+        "description": "Plafond de jetons par passage ; au-delà, le passage est tronqué par la fin et le job le compte dans `truncated`. C'est ce plafond, multiplié par le nombre de passages, qui pilote le coût."
+      },
+      "normalize": {
+        "type": "boolean",
+        "default": true,
+        "description": "Ramener chaque vecteur à la norme 1, ce qui rend le produit scalaire égal au cosinus. Les similarités rendues sont des cosinus dans les deux cas."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": ["embeddings", "dimensions", "count", "truncated"],
+    "properties": {
+      "embeddings": {
+        "type": "string",
+        "contentMediaType": "application/json",
+        "description": "Chemin du document produit, relatif au dossier du job : un vecteur par passage dans l'ordre reçu, celui de la requête s'il y en a une, et ce qui permet de savoir à quel espace ils appartiennent — le modèle, l'agrégation des jetons, la consigne réellement appliquée à chaque côté, le nombre de jetons lus par passage. Sans ces lignes, une suite de nombres ne se relit pas."
+      },
+      "dimensions": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Longueur de chaque vecteur. Une même longueur chez deux modèles ne rend pas leurs vecteurs comparables."
+      },
+      "count": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Nombre de passages encodés, requête non comprise."
+      },
+      "truncated": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Nombre de passages coupés à `max_tokens`. Un passage tronqué est encodé sur son début seulement, et ce qui suit ne pèse pas dans son vecteur."
+      },
+      "similarities": {
+        "type": "array",
+        "items": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+        "description": "Cosinus entre la requête et chaque passage, dans l'ordre des passages, quand `query` est fourni. Il n'y a pas de seuil : un cosinus de 0,6 peut être une excellente réponse pour un modèle et une médiocre pour un autre. Seul le rang compte."
+      }
+    }
+  }
+}

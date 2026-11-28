@@ -1,6 +1,7 @@
 {
   "id": "audio-denoise",
   "title": "Débruitage audio",
+  "domain": "audio",
   "description": "Retire d'un enregistrement ce qui n'est pas la voix. Elle ne sépare pas les instruments : elle suppose qu'il y a une parole à sauver et un fond à écarter.",
   "input": {
     "type": "object",

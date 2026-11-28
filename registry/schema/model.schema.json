@@ -31,10 +31,20 @@
         "time-series-forecast", "pointcloud-to-cad",
         "geo-segment", "geo-embed", "multiview-to-3d",
         "robot-action", "protein-embed",
-        "image-embed", "audio-align", "talking-head"
+        "image-embed", "audio-align", "talking-head",
+        "text-embed", "rerank"
       ]
     },
     "family": { "type": "string" },
+    "strengths": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["code", "sound", "text-prompt", "generative", "faithful"]
+      },
+      "description": "Ce que ce modèle fait et que ses voisins du même contrat ne font pas, en fait vérifiable dans ce manifeste — jamais un rang de qualité, que seul un golden set établit, ni une vitesse, que le profil mesuré dit déjà, ni une promesse amont que la mémoire de la machine ne laisse pas tenir (une fenêtre de contexte déclarée, par exemple). `code` : entraîné pour le code. `sound` : rend une piste sonore là où les autres rendent du muet. `text-prompt` : se désigne par une phrase. `generative` : régénère le détail et peut inventer ; `faithful` : interpole et n'invente rien. Le vocabulaire est fermé : une étiquette neuve se discute ici, pas dans un manifeste. Rendu par `ecurie_catalog` pour qu'un agent puisse forcer le variant qui convient à sa tâche."
+    },
     "vendor": { "type": "string" },
     "license": {
       "type": "string",

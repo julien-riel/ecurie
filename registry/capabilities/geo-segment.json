@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "geo-segment",
   "title": "Segmentation d'imagerie satellite multi-bandes",
+  "domain": "geo",
   "description": "Découpe une classe thématique — l'eau de crue, une cicatrice de feu, une culture — dans une scène satellite, et rend une carte de classes qui garde le géoréférencement de l'entrée. Ce n'est pas `image-segment`, et l'écart n'est pas cosmétique : l'entrée n'est pas une image mais un raster à plusieurs dizaines de bandes dont le modèle en lit six, trois d'entre elles étant invisibles à l'œil — proche infrarouge et deux moyens infrarouges. L'eau se distingue de l'ombre d'un nuage dans ces bandes-là, et pas dans le rouge-vert-bleu ; une orthophoto RGB passée à SAM serait `image-segment` sous un autre nom. Deux autres choses la séparent : l'utilisateur ne désigne rien — ni clic, ni boîte, ni mot, la classe appartient aux poids —, et la sortie porte un système de coordonnées, donc se superpose à une carte. Ce qu'elle ne fait pas : elle ne rééchantillonne pas la scène, parce qu'un modèle satellite est entraîné à une taille de pixel au sol donnée et qu'un pixel de trente mètres n'est pas un pixel de dix ; elle ne compose pas de mosaïque et ne reprojette rien ; elle ne nomme pas les classes elle-même, c'est la légende du modèle qui les nomme, et un modèle à deux classes n'en trouvera jamais une troisième. À la résolution de ces capteurs — dix à trente mètres au sol — aucune personne n'est distinguable, ce qui n'est pas le cas de toute imagerie aérienne.",
   "input": {
     "type": "object",

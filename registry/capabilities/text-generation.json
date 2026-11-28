@@ -1,6 +1,7 @@
 {
   "id": "text-generation",
   "title": "Génération de texte",
+  "domain": "text",
   "description": "Écrit un texte à partir d'une consigne. Le contrat le plus général du parc, et la référence à laquelle la traduction et l'appel d'outils se comparent — ces deux-là ont leur propre contrat parce qu'ils attendent une sortie qu'on sait vérifier.",
   "input": {
     "type": "object",

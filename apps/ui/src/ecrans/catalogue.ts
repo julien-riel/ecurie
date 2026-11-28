@@ -85,6 +85,10 @@ const PAR_CAPACITE: Record<string, Categorie> = {
   "translation": "texte",
   "tool-use": "texte",
   "document-to-text": "texte",
+  // La recherche dans des documents : encoder pour réduire, reclasser pour
+  // ordonner. Du texte entre des deux côtés, et c'est ce qu'on y cherche.
+  "text-embed": "texte",
+  "rerank": "texte",
 
   "text-to-speech": "son",
   "speech-to-text": "son",
@@ -225,6 +229,10 @@ const SORTIE_FINE: Record<string, Forme> = {
   "time-series-forecast": "eventail",
   "image-embed": "vecteur",
   "protein-embed": "vecteur",
+  "text-embed": "vecteur",
+  // Un classement, pas un texte : des indices et des scores. La modalité
+  // dirait « texte » et effacerait ce que le reclassement rend.
+  "rerank": "donnees",
   "geo-embed": "vecteur",
   "geo-segment": "masque",
   "pointcloud-to-cad": "programme",

@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "depth-estimation",
   "title": "Profondeur monoculaire",
+  "domain": "image",
   "description": "Estime la distance de chaque pixel à la caméra, depuis une seule image, et rend en même temps les paramètres de la caméra qui l'a prise. À ne pas confondre avec l'image vers maillage, qui reconstruit une surface fermée : ici la sortie reste une image, dont chaque pixel porte une distance plutôt qu'une couleur. C'est ce qui précède un maillage plutôt que ce qui le remplace — et ce qui permet de détourer par la distance, de flouter un arrière-plan, ou de recaler deux prises de vue.",
   "input": {
     "type": "object",

@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "video-to-text",
   "title": "Description de vidéo",
+  "domain": "video",
   "description": "Décrit ce qui se passe dans une vidéo, la résume, ou répond à une question sur elle. C'est la même distinction qu'entre la description d'image et la lecture de document : ici on demande au modèle ce qu'il voit se dérouler, pas de transcrire ce qui est dit — la parole appartient à la transcription.",
   "input": {
     "type": "object",

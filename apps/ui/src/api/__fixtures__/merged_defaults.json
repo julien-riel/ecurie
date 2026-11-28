@@ -821,6 +821,18 @@
       "register": "neutre"
     }
   },
+  "qwen3-embedding-0.6b@bf16": {
+    "capability": "text-embed",
+    "merged": {
+      "instruction": "Given a web search query, retrieve relevant passages that answer the query",
+      "max_tokens": 512,
+      "normalize": true,
+      "texts_are_queries": false
+    },
+    "variant_defaults": {
+      "instruction": "Given a web search query, retrieve relevant passages that answer the query"
+    }
+  },
   "qwen3-forced-aligner@8bit": {
     "capability": "audio-align",
     "merged": {
@@ -845,6 +857,16 @@
       "language": "french",
       "max_seconds": 300,
       "subtitle_format": "none"
+    }
+  },
+  "qwen3-reranker-0.6b@bf16": {
+    "capability": "rerank",
+    "merged": {
+      "instruction": "Given a web search query, retrieve relevant passages that answer the query",
+      "max_tokens": 1024
+    },
+    "variant_defaults": {
+      "instruction": "Given a web search query, retrieve relevant passages that answer the query"
     }
   },
   "qwen3-tts-1.7b@8bit-mlx": {

@@ -11,6 +11,7 @@ id: qwen25-coder-7b
 name: Qwen2.5-Coder 7B Instruct
 capability: text-generation
 family: qwen2.5-coder
+strengths: [code]
 vendor: Alibaba Qwen
 license: apache-2.0
 license_class: permissive

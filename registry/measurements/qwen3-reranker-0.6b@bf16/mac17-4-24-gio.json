@@ -1,0 +1,68 @@
+{
+  "ref": "qwen3-reranker-0.6b@bf16",
+  "model": "qwen3-reranker-0.6b",
+  "variant": "bf16",
+  "capability": "rerank",
+  "harness_version": "0.3.0",
+  "measured_on": "Mac17,4 24 Gio / macOS 26.6.2 / mlx 0.32.1 / mlx-lm 0.29.1",
+  "measured_at": "2026-11-28",
+  "budget_bytes": 19069665280,
+  "workload": {
+    "source": "registry/evals/bench/rerank.json",
+    "version": 1,
+    "cases": [
+      "trois-candidats",
+      "dix-candidats",
+      "trente-candidats-longs"
+    ]
+  },
+  "profile": {
+    "disk_bytes": 1207470267,
+    "peak_unified_memory_bytes": 1457160384,
+    "warmup_ms": 1448,
+    "latency_ms_p50": 237,
+    "throughput": "1 sortie / 0.6 s"
+  },
+  "cases": [
+    {
+      "id": "trois-candidats",
+      "ok": true,
+      "duration_ms": 82,
+      "metrics": {
+        "duration_ms": 82,
+        "pairs": 3,
+        "tokens": 398,
+        "seconds": 0.082,
+        "peak_memory_bytes": 1357938896
+      },
+      "error": null
+    },
+    {
+      "id": "dix-candidats",
+      "ok": true,
+      "duration_ms": 237,
+      "metrics": {
+        "duration_ms": 237,
+        "pairs": 10,
+        "tokens": 1322,
+        "seconds": 0.237,
+        "peak_memory_bytes": 1347535056
+      },
+      "error": null
+    },
+    {
+      "id": "trente-candidats-longs",
+      "ok": true,
+      "duration_ms": 1463,
+      "metrics": {
+        "duration_ms": 1463,
+        "pairs": 30,
+        "tokens": 5763,
+        "seconds": 1.463,
+        "peak_memory_bytes": 1457160384
+      },
+      "error": null
+    }
+  ],
+  "warnings": []
+}

@@ -37,6 +37,7 @@ def minimal_capability(cap_id: str) -> dict:
     return {
         "id": cap_id,
         "title": cap_id,
+        "domain": "text",
         "input": {
             "type": "object",
             "required": ["text"],

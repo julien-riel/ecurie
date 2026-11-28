@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "image-detect",
   "title": "Détection et ancrage d'objets",
+  "domain": "image",
   "description": "Situe dans une image ce qu'on lui demande de trouver, et rend des boîtes plutôt qu'une phrase. C'est ce qui la sépare de la description d'image : celle-ci dit « une chaise près de la fenêtre », celle-là dit où elle est, en pixels, pour qu'un autre outil puisse s'en servir.",
   "input": {
     "type": "object",

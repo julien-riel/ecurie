@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "talking-head",
   "title": "Tête parlante",
+  "domain": "video",
   "description": "Reçoit le portrait d'une personne et un enregistrement de parole, et rend une vidéo carrée où cette tête prononce l'enregistrement : la bouche, mais aussi les mouvements de tête, les clignements et les expressions, tous générés. Aucun pixel de l'entrée n'est recollé, et c'est ce qui la sépare de `lip-sync`, qui ne régénère que le bas du visage et rend l'image d'origine autour. Le visage est cadré au carré autour de la tête détectée, puis la vidéo est produite à la définition du réseau. Elle fabrique l'image d'une personne disant ce qu'elle n'a pas dit, d'où `human_subject` : n'y soumettre qu'un visage de synthèse ou celui d'une personne qui y a consenti, et ne pas présenter le résultat comme un enregistrement réel.",
   "human_subject": "synthesizes",
   "input": {

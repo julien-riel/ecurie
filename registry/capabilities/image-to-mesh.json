@@ -1,6 +1,7 @@
 {
   "id": "image-to-mesh",
   "title": "Image vers maillage 3D",
+  "domain": "3d",
   "description": "Reconstruit un objet en trois dimensions depuis une seule image. Le pipeline recadre sur le canal alpha : une image opaque le prive de sa seule indication de silhouette.",
   "input": {
     "type": "object",

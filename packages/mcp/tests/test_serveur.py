@@ -194,6 +194,39 @@ async def test_ecurie_catalog_reste_court_et_dit_ce_qui_est_pret(parc, serveur_f
     assert "input_schema" not in ligne
 
 
+async def test_ecurie_catalog_range_par_domaine_et_filtre(parc, serveur_factory):
+    """Le domaine vient du contrat, et le décompte dit où chercher en un appel."""
+    parc.capability("image-upscale")
+    serveur, _, _ = serveur_factory(parc)
+    async with Client(serveur) as client:
+        tout = charge(await client.call_tool(catalogue.CATALOGUE_OUTIL, {}))
+        parole = charge(
+            await client.call_tool(catalogue.CATALOGUE_OUTIL, {"domain": "speech"})
+        )
+        inconnu = charge(
+            await client.call_tool(catalogue.CATALOGUE_OUTIL, {"domain": "astrologie"})
+        )
+        liste = await client.list_tools()
+
+    assert tout["domains"] == {"image": 1, "speech": 1}
+    assert {c["capability"]: c["domain"] for c in tout["capabilities"]} == {
+        "image-upscale": "image",
+        "text-to-speech": "speech",
+    }
+    assert [c["capability"] for c in parole["capabilities"]] == ["text-to-speech"]
+    # Filtré, le décompte n'apprendrait rien : un seul domaine, déjà nommé.
+    assert "domains" not in parole
+    assert inconnu == {
+        "error": "unknown_domain",
+        "domain": "astrologie",
+        "known": ["image", "speech"],
+    }
+    # L'énumération déclarée est celle du registre servi, pas celle du schéma :
+    # proposer « geo » sur un parc qui n'en a pas ferait payer un appel vide.
+    outil = next(o for o in liste.tools if o.name == catalogue.CATALOGUE_OUTIL)
+    assert outil.input_schema["properties"]["domain"]["enum"] == ["image", "speech"]
+
+
 async def test_ecurie_catalog_rend_le_contrat_dune_capacite_sur_demande(parc, serveur_factory):
     serveur, _, _ = serveur_factory(parc)
     async with Client(serveur) as client:
@@ -205,6 +238,29 @@ async def test_ecurie_catalog_rend_le_contrat_dune_capacite_sur_demande(parc, se
     assert "text" in payload["input_schema"]["properties"]
     assert payload["variants"][0]["ref"] == "tts-test@essai"
     assert payload["variants"][0]["ready"] is True
+
+
+async def test_le_detail_rend_les_forces_du_modele_et_sa_latence_mesuree(depot, serveur_factory):
+    """Deux modèles d'un même contrat : l'agent lit ce qui les distingue."""
+    depot.capability("image-upscale").env("mflux")
+    depot.model("fidele", capability="image-upscale", runtime="mflux", strengths=["faithful"])
+    depot.model(
+        "inventif",
+        capability="image-upscale",
+        runtime="mflux",
+        strengths=["generative"],
+        incumbent=False,
+        status="candidate",
+    )
+    serveur, _, _ = serveur_factory(depot)
+    async with Client(serveur) as client:
+        détail = charge(
+            await client.call_tool(catalogue.CATALOGUE_OUTIL, {"capability": "image-upscale"})
+        )
+
+    forces = {v["ref"]: v.get("strengths") for v in détail["variants"]}
+    assert forces == {"fidele@essai": ["faithful"], "inventif@essai": ["generative"]}
+    assert détail["domain"] == "image"
 
 
 async def test_la_progression_du_job_atteint_le_client(parc, serveur_factory):

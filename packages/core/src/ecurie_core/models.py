@@ -8,7 +8,7 @@ test de conformité garantit que les deux acceptent les mêmes documents.
 from datetime import date
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 Capability = Literal[
     "text-to-speech",
@@ -70,9 +70,17 @@ Capability = Literal[
     # Une tête entière générée à partir d'un portrait et d'une parole. Elle n'est pas
     # `lip-sync`, qui ne régénère que la bouche et rend l'image d'origine autour.
     "talking-head",
+    # La recherche dans des documents, en deux temps : encoder pour réduire un
+    # corpus à des candidats, reclasser pour les ordonner. Deux contrats, parce
+    # que l'un rend des vecteurs réutilisables et l'autre un classement.
+    "text-embed",
+    "rerank",
 ]
 
 Status = Literal["active", "candidate", "deprecated", "retired"]
+# Vocabulaire fermé, miroir de `model.schema.json` : ce qu'un modèle fait et que
+# ses voisins du même contrat ne font pas — jamais un rang de qualité.
+Strength = Literal["code", "sound", "text-prompt", "generative", "faithful"]
 LicenseClass = Literal["permissive", "restricted", "research-only", "unknown"]
 Tier = Literal["hot", "cold", "absent"]
 Runtime = Literal[
@@ -286,6 +294,7 @@ class Model(BaseModel):
     name: str | None = None
     capability: Capability
     family: str | None = None
+    strengths: list[Strength] = Field(default_factory=list)
     vendor: str | None = None
     license: str
     license_class: LicenseClass | None = None
@@ -294,6 +303,16 @@ class Model(BaseModel):
     notes: str | None = None
     links: Links | None = None
     variants: list[Variant] = Field(min_length=1)
+
+    @field_validator("strengths")
+    @classmethod
+    def _strengths_uniques(cls, valeurs: list[str]) -> list[str]:
+        # Miroir de `uniqueItems` : sans lui, pydantic accepterait un doublon
+        # que le schéma refuse, et `load_registry` le rapporterait comme une
+        # divergence sans dire laquelle des deux définitions a raison.
+        if len(set(valeurs)) != len(valeurs):
+            raise ValueError("strengths : étiquette répétée")
+        return valeurs
 
     def variant(self, variant_id: str) -> Variant:
         for v in self.variants:

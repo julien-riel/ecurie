@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "audio-align",
   "title": "Alignement d'un texte sur sa parole",
+  "domain": "speech",
   "description": "Reçoit un enregistrement ET le texte de ce qui y est dit, et rend l'instant où chaque mot est prononcé. Elle ne transcrit rien : le texte lui est donné, et un mot qui n'y figure pas n'apparaîtra dans aucune sortie. C'est ce qui la sépare de `speech-to-text`, qui produit les mots sans dire où ils sont, et de `speaker-diarization`, qui dit qui parle sans dire quoi. Enchaîner les deux est l'usage attendu : transcrire, corriger le texte à la main, puis l'aligner.",
   "input": {
     "type": "object",

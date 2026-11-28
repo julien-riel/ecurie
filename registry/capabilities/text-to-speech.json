@@ -1,6 +1,7 @@
 {
   "id": "text-to-speech",
   "title": "Synthèse vocale",
+  "domain": "speech",
   "description": "Lit un texte avec une voix que le modèle embarque. À distinguer de la synthèse à voix de référence : ici on choisit dans un catalogue fermé, là on fournit un échantillon à imiter.",
   "input": {
     "type": "object",

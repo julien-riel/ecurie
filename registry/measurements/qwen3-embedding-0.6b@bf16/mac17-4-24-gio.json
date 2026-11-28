@@ -1,0 +1,65 @@
+{
+  "ref": "qwen3-embedding-0.6b@bf16",
+  "model": "qwen3-embedding-0.6b",
+  "variant": "bf16",
+  "capability": "text-embed",
+  "harness_version": "0.3.0",
+  "measured_on": "Mac17,4 24 Gio / macOS 26.6.2 / mlx 0.32.1 / mlx-lm 0.29.1",
+  "measured_at": "2026-11-28",
+  "budget_bytes": 19069665280,
+  "workload": {
+    "source": "registry/evals/bench/text-embed.json",
+    "version": 1,
+    "cases": [
+      "un-passage",
+      "huit-passages-requete",
+      "seize-requetes"
+    ]
+  },
+  "profile": {
+    "disk_bytes": 1207469357,
+    "peak_unified_memory_bytes": 1270403272,
+    "warmup_ms": 1437,
+    "latency_ms_p50": 139,
+    "throughput": "1 sortie / 0.2 s"
+  },
+  "cases": [
+    {
+      "id": "un-passage",
+      "ok": true,
+      "duration_ms": 35,
+      "metrics": {
+        "duration_ms": 35,
+        "tokens": 52,
+        "seconds": 0.035,
+        "peak_memory_bytes": 1252229336
+      },
+      "error": null
+    },
+    {
+      "id": "huit-passages-requete",
+      "ok": true,
+      "duration_ms": 139,
+      "metrics": {
+        "duration_ms": 139,
+        "tokens": 427,
+        "seconds": 0.14,
+        "peak_memory_bytes": 1257099464
+      },
+      "error": null
+    },
+    {
+      "id": "seize-requetes",
+      "ok": true,
+      "duration_ms": 530,
+      "metrics": {
+        "duration_ms": 530,
+        "tokens": 919,
+        "seconds": 0.53,
+        "peak_memory_bytes": 1270403272
+      },
+      "error": null
+    }
+  ],
+  "warnings": []
+}

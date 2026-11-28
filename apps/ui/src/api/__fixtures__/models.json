@@ -3952,6 +3952,74 @@
       "vendor": "Alibaba Qwen"
     },
     {
+      "capability": "text-embed",
+      "family": "qwen3-embedding",
+      "id": "qwen3-embedding-0.6b",
+      "incumbent": false,
+      "license": "apache-2.0",
+      "license_class": "permissive",
+      "links": {
+        "code": "https://github.com/QwenLM/Qwen3-Embedding",
+        "homepage": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+        "paper": "https://arxiv.org/abs/2506.05176"
+      },
+      "name": "Qwen3-Embedding 0.6B (empreinte sémantique)",
+      "notes": "Un encodeur, pas un moteur de recherche : des vecteurs par job, et le cosinus d'une requête avec chaque passage quand on lui en donne une. Retrouver dans un corpus entier demande l'index que le parc n'a pas encore.\nAgrégation par le dernier jeton, consigne préfixée à la requête seule — c'est la convention de la fiche, et l'adaptateur la reproduit plutôt que de la supposer.\n",
+      "status": "candidate",
+      "variants": [
+        {
+          "blockers": [],
+          "caveats": null,
+          "defaults": {
+            "instruction": "Given a web search query, retrieve relevant passages that answer the query"
+          },
+          "entrypoint": null,
+          "env": "mlx-lm",
+          "heavy": false,
+          "id": "bf16",
+          "options": {
+            "end_token": "<|endoftext|>",
+            "query_template": "Instruct: {instruction}\nQuery:{text}"
+          },
+          "profile": {
+            "disk_bytes": 1207469357,
+            "harness_version": "0.3.0",
+            "latency_ms_p50": 139,
+            "measured_at": "2026-11-28",
+            "measured_on": "Mac17,4 24 Gio / macOS 26.6.2 / mlx 0.32.1 / mlx-lm 0.29.1",
+            "peak_scaling": null,
+            "peak_unified_memory_bytes": 1270403272,
+            "rtf": null,
+            "throughput": "1 sortie / 0.2 s",
+            "warmup_ms": 1437
+          },
+          "quantization": "bf16",
+          "ready": true,
+          "ref": "qwen3-embedding-0.6b@bf16",
+          "runtime": "mlx-lm",
+          "source": {
+            "allow_patterns": [
+              "config.json",
+              "generation_config.json",
+              "model.safetensors",
+              "tokenizer.json",
+              "tokenizer_config.json",
+              "vocab.json",
+              "merges.txt"
+            ],
+            "kind": "huggingface",
+            "path": null,
+            "repo": "Qwen/Qwen3-Embedding-0.6B",
+            "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "url": null
+          },
+          "tier": "hot",
+          "weights_path": "<poids>"
+        }
+      ],
+      "vendor": "Alibaba Qwen"
+    },
+    {
       "capability": "audio-align",
       "family": "qwen3",
       "id": "qwen3-forced-aligner",
@@ -4068,6 +4136,77 @@
           },
           "tier": "absent",
           "weights_path": null
+        }
+      ],
+      "vendor": "Alibaba Qwen"
+    },
+    {
+      "capability": "rerank",
+      "family": "qwen3-reranker",
+      "id": "qwen3-reranker-0.6b",
+      "incumbent": false,
+      "license": "apache-2.0",
+      "license_class": "permissive",
+      "links": {
+        "code": "https://github.com/QwenLM/Qwen3-Embedding",
+        "homepage": "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B",
+        "paper": "https://arxiv.org/abs/2506.05176"
+      },
+      "name": "Qwen3-Reranker 0.6B (reclassement)",
+      "notes": "Lit chaque paire requête-passage en entier, et c'est ce qui le rend plus juste et plus cher qu'une comparaison de vecteurs : un passage du réseau par document. L'invite est celle de la fiche, jeton pour jeton — un gabarit qui dériverait changerait les scores sans rien casser.\n",
+      "status": "candidate",
+      "variants": [
+        {
+          "blockers": [],
+          "caveats": null,
+          "defaults": {
+            "instruction": "Given a web search query, retrieve relevant passages that answer the query"
+          },
+          "entrypoint": null,
+          "env": "mlx-lm",
+          "heavy": false,
+          "id": "bf16",
+          "options": {
+            "no_token": "no",
+            "pair_template": "<Instruct>: {instruction}\n<Query>: {query}\n<Document>: {document}",
+            "prefix": "<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the Instruct provided. Note that the answer can only be \"yes\" or \"no\".<|im_end|>\n<|im_start|>user\n",
+            "suffix": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+            "yes_token": "yes"
+          },
+          "profile": {
+            "disk_bytes": 1207470267,
+            "harness_version": "0.3.0",
+            "latency_ms_p50": 237,
+            "measured_at": "2026-11-28",
+            "measured_on": "Mac17,4 24 Gio / macOS 26.6.2 / mlx 0.32.1 / mlx-lm 0.29.1",
+            "peak_scaling": null,
+            "peak_unified_memory_bytes": 1457160384,
+            "rtf": null,
+            "throughput": "1 sortie / 0.6 s",
+            "warmup_ms": 1448
+          },
+          "quantization": "bf16",
+          "ready": true,
+          "ref": "qwen3-reranker-0.6b@bf16",
+          "runtime": "mlx-lm",
+          "source": {
+            "allow_patterns": [
+              "config.json",
+              "generation_config.json",
+              "model.safetensors",
+              "tokenizer.json",
+              "tokenizer_config.json",
+              "vocab.json",
+              "merges.txt"
+            ],
+            "kind": "huggingface",
+            "path": null,
+            "repo": "Qwen/Qwen3-Reranker-0.6B",
+            "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+            "url": null
+          },
+          "tier": "hot",
+          "weights_path": "<poids>"
         }
       ],
       "vendor": "Alibaba Qwen"

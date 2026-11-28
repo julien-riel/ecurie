@@ -2,6 +2,7 @@
   "$schema": "../schema/capability.schema.json",
   "id": "image-inpaint",
   "title": "Retouche par zone masquée",
+  "domain": "image",
   "description": "Repeint une zone d'image désignée par un masque, ou étend la toile au-delà de ses bords. À ne pas confondre avec la transformation d'image, qui reprend toute la surface : ici, ce qui n'est pas masqué doit revenir intact.",
   "input": {
     "type": "object",
