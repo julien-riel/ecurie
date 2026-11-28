@@ -1,7 +1,7 @@
 """Le catalogue est éditorial, versionné dans le code, et petit.
 
 Douze outils par défaut, un par capacité promise, plus trois méta-outils. Ce
-n'est pas une projection du registre : les quarante-deux capacités y restent
+n'est pas une projection du registre : les quarante-quatre capacités y restent
 découvrables par `ecurie_catalog` et exécutables par `ecurie_run`, sans qu'un
 octet de manifeste change. Le registre dit ce que le parc sait faire ; ce
 fichier dit ce que le produit promet.

@@ -291,6 +291,26 @@ Capacités du parc initial : `text-to-speech`, `speech-to-text`, `text-to-music`
 > statut de titulaire qu'aucune comparaison n'a jamais gagné — son manifeste
 > repasse de `status: active` à `status: candidate`.
 
+> **Le 28 novembre 2026 — ranger sans sous-capacités, et la recherche dans des
+> documents.** Le catalogue rendait quarante-deux identifiants à plat. Chaque
+> contrat porte désormais un `domain` (`speech`, `audio`, `image`, `video`,
+> `face`, `3d`, `text`, `geo`, `science`, `robotics`), exigé par le schéma, et
+> `ecurie_catalog` filtre dessus. Le domaine regroupe sans rien décider :
+> l'exclusion reste l'affaire de `human_subject`.
+>
+> Les sous-capacités ont été écartées pour la raison qui a écarté
+> `code-generation` : à contrat égal, elles coupent le vivier de la
+> confrontation. Ce qui distingue deux modèles d'un même contrat se dit au
+> manifeste, dans `strengths` — un vocabulaire fermé de faits vérifiables
+> (`code`, `sound`, `text-prompt`, `generative`, `faithful`), jamais un rang de
+> qualité.
+>
+> Deux contrats de plus : `text-embed` et `rerank`, servis par `mlx-lm` sans
+> environnement neuf. Le premier a fait découvrir qu'un checkpoint publié en
+> `Qwen3Model` n'a pas le préfixe `model.` que `mlx-lm` attend ; les deux ont été
+> vérifiés contre le code de référence de leur fiche, en fp32, avant tout banc.
+> L'index de similarité reste à faire, et il sert maintenant cinq capacités.
+
 ---
 
 ## 5. Couches et arborescence

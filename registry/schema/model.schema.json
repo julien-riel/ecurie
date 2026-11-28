@@ -31,7 +31,8 @@
         "time-series-forecast", "pointcloud-to-cad",
         "geo-segment", "geo-embed", "multiview-to-3d",
         "robot-action", "protein-embed",
-        "image-embed", "audio-align", "talking-head"
+        "image-embed", "audio-align", "talking-head",
+        "text-embed", "rerank"
       ]
     },
     "family": { "type": "string" },

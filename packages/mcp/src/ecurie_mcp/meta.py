@@ -221,7 +221,7 @@ def _detail(contexte: Contexte, registry, identifiant: str) -> dict[str, Any]:
         }
 
     # Le schéma rendu est celui du variant **qui servira**, pas celui du contrat
-    # nu. Pour les vingt-neuf capacités sans outil dédié, c'est le seul schéma
+    # nu. Pour les capacités sans outil dédié, c'est le seul schéma
     # qu'un agent verra jamais — la description d'`ecurie_run` lui dit d'ailleurs
     # de le lire ici avant d'appeler. Rendre les défauts du contrat quand le
     # variant en impose d'autres lui ferait composer une entrée qui n'est pas

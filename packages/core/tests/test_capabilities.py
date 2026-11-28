@@ -48,10 +48,12 @@ CAPACITÉS_DU_DÉPÔT = [
     "multiview-to-3d",
     "pointcloud-to-cad",
     "protein-embed",
+    "rerank",
     "robot-action",
     "speaker-diarization",
     "speech-to-text",
     "talking-head",
+    "text-embed",
     "text-generation",
     "text-to-image",
     "text-to-music",
@@ -186,11 +188,16 @@ def test_chaque_sortie_typee_annonce_un_chemin_de_fichier(repo_root):
     #
     # **77 depuis le 17 novembre 2026** : `talking-head.video`.
     #
+    # **79 depuis le 28 novembre 2026** : `text-embed.embeddings` et
+    # `rerank.report`. Le reclassement rend son classement en ligne, mais un job
+    # sans fichier ne laisse rien à la Bibliothèque — le document garde les
+    # scores, les jetons lus et les troncatures que l'ordre seul ne dit pas.
+    #
     # Ce total est la seule assertion du dépôt qui compte sur TOUTES les
     # capacités à la fois. Il casse à chaque contrat ajouté, et c'est voulu :
     # une sortie typée est un fichier de plus dans le dossier d'un job, donc une
     # promesse de plus faite à qui le relira.
-    assert len(typées) == 77
+    assert len(typées) == 79
     mal_décrites = {
         ref
         for ref, champ in typées.items()

@@ -1,0 +1,61 @@
+# Reclassement de passages — Qwen3-Reranker 0.6B, poids d'origine en bf16.
+#
+# CE QUI A DÉCIDÉ. Le compagnon de `qwen3-embedding-0.6b` : même famille, même
+# taille, même licence. Un modèle de langage qui répond « yes » ou « no » à la
+# question « ce passage répond-il ? », et dont le score est la probabilité du
+# « yes » face au « no » au dernier jeton. Aucune génération : un seul passage
+# avant par paire.
+#
+# POURQUOI `mlx-lm`. L'architecture est un Qwen3ForCausalLM ordinaire, que
+# `mlx-lm` charge déjà pour la génération : les logits du dernier jeton sont
+# exactement ce qu'il faut, sans environnement de plus.
+id: qwen3-reranker-0.6b
+name: Qwen3-Reranker 0.6B (reclassement)
+capability: rerank
+family: qwen3-reranker
+vendor: Alibaba Qwen
+license: apache-2.0
+license_class: permissive
+status: candidate
+
+notes: >
+  Lit chaque paire requête-passage en entier, et c'est ce qui le rend plus juste
+  et plus cher qu'une comparaison de vecteurs : un passage du réseau par
+  document. L'invite est celle de la fiche, jeton pour jeton — un gabarit qui
+  dériverait changerait les scores sans rien casser.
+
+links:
+  homepage: https://huggingface.co/Qwen/Qwen3-Reranker-0.6B
+  paper: https://arxiv.org/abs/2506.05176
+  code: https://github.com/QwenLM/Qwen3-Embedding
+
+variants:
+  - id: bf16
+    quantization: bf16
+    tier: hot
+    runtime: mlx-lm
+    source:
+      kind: huggingface
+      repo: Qwen/Qwen3-Reranker-0.6B
+      revision: "e61197ed45024b0ed8a2d74b80b4d909f1255473"   # 2026-11-28
+      allow_patterns: ["config.json", "generation_config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json", "vocab.json", "merges.txt"]
+    defaults:
+      instruction: "Given a web search query, retrieve relevant passages that answer the query"
+    options:
+      # L'invite de la fiche, identique au caractère près au rendu de son
+      # `chat_template.jinja`. Le suffixe ouvre et referme un raisonnement vide :
+      # le modèle répond donc tout de suite « yes » ou « no ».
+      prefix: "<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the Instruct provided. Note that the answer can only be \"yes\" or \"no\".<|im_end|>\n<|im_start|>user\n"
+      pair_template: "<Instruct>: {instruction}\n<Query>: {query}\n<Document>: {document}"
+      suffix: "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+      yes_token: "yes"
+      no_token: "no"
+    profile:
+      disk_bytes: 1207470267
+      peak_unified_memory_bytes: 1457160384
+      warmup_ms: 1448
+      latency_ms_p50: 237
+      throughput: "1 sortie / 0.6 s"
+      measured_on: "Mac17,4 24 Gio / macOS 26.6.2 / mlx 0.32.1 / mlx-lm 0.29.1"
+      measured_at: "2026-11-28"
+      harness_version: "0.3.0"

@@ -70,6 +70,11 @@ Capability = Literal[
     # Une tête entière générée à partir d'un portrait et d'une parole. Elle n'est pas
     # `lip-sync`, qui ne régénère que la bouche et rend l'image d'origine autour.
     "talking-head",
+    # La recherche dans des documents, en deux temps : encoder pour réduire un
+    # corpus à des candidats, reclasser pour les ordonner. Deux contrats, parce
+    # que l'un rend des vecteurs réutilisables et l'autre un classement.
+    "text-embed",
+    "rerank",
 ]
 
 Status = Literal["active", "candidate", "deprecated", "retired"]

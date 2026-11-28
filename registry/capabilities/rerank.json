@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/capability.schema.json",
+  "id": "rerank",
+  "title": "Reclassement de passages",
+  "domain": "text",
+  "description": "Une requête et des passages candidats vers un classement, du plus pertinent au moins pertinent. Là où `text-embed` encode la requête et chaque passage séparément puis compare deux vecteurs, cette capacité lit **chaque paire en entier** — la requête et le passage ensemble — et juge si le passage répond. C'est plus juste et c'est plus cher : un passage du réseau par document, contre un seul vecteur réutilisable. D'où l'usage qui en est fait partout : `text-embed` réduit un corpus à quelques dizaines de candidats, `rerank` les ordonne. Le score est une probabilité de pertinence, entre 0 et 1, que le modèle rend pour chaque paire indépendamment des autres : il n'a pas de seuil universel, et la confrontation A/B porte sur les rangs, jamais sur les valeurs.",
+  "input": {
+    "type": "object",
+    "required": ["query", "documents"],
+    "additionalProperties": false,
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "x-ui": "textarea",
+        "description": "La question ou le besoin, tel qu'on le formulerait à un moteur de recherche."
+      },
+      "documents": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": { "type": "string", "minLength": 1 },
+        "description": "Les passages candidats. Les indices du classement rendu renvoient à cet ordre. Cent au plus : au-delà, c'est le travail d'un index et de `text-embed`, pas d'un reclassement."
+      },
+      "instruction": {
+        "type": "string",
+        "x-ui": "textarea",
+        "description": "Ce que « pertinent » veut dire ici, en une phrase : « Le passage répond-il à la question ? » n'est pas « Le passage traite-t-il du même sujet ? ». Vide = la consigne par défaut du variant."
+      },
+      "top_k": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Ne rendre que les k premiers. Absent = tous. Le coût ne baisse pas : chaque paire est lue de toute façon, c'est la réponse seule qui raccourcit."
+      },
+      "max_tokens": {
+        "type": "integer",
+        "minimum": 64,
+        "maximum": 8192,
+        "default": 1024,
+        "x-ui": "slider",
+        "description": "Plafond de jetons par paire, consigne et requête comprises ; au-delà, le passage est tronqué par la fin et le job le compte dans `truncated`. Une requête n'est jamais tronquée : si elle ne tient pas, le job refuse."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": ["report", "ranking", "truncated"],
+    "properties": {
+      "report": {
+        "type": "string",
+        "contentMediaType": "application/json",
+        "description": "Chemin du document produit, relatif au dossier du job : la requête, la consigne réellement appliquée, et chaque passage avec son score, son logit, le nombre de jetons lus et s'il a été tronqué. Le classement rendu en ligne n'en est que l'ordre."
+      },
+      "ranking": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["index", "score"],
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Position du passage dans `documents`."
+            },
+            "score": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Probabilité que le passage soit pertinent, selon le modèle. Comparable d'un passage à l'autre pour une même requête ; pas un seuil."
+            },
+            "logit": {
+              "type": "number",
+              "description": "Le score avant la sigmoïde, quand le modèle en a un : l'écart entre ses deux réponses possibles. Il distingue deux passages que la probabilité, saturée à 0 ou à 1, rendrait égaux."
+            }
+          }
+        },
+        "description": "Les passages, du plus pertinent au moins pertinent, ex æquo départagés par l'ordre reçu."
+      },
+      "truncated": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Nombre de passages coupés à `max_tokens`. Un passage tronqué est jugé sur son début seulement."
+      }
+    }
+  }
+}

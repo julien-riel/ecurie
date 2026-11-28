@@ -1,0 +1,61 @@
+# Empreinte sémantique de texte — Qwen3-Embedding 0.6B, poids d'origine en bf16.
+#
+# CE QUI A DÉCIDÉ. La capacité manquait au parc alors que c'est la première dont
+# un agent a besoin pour chercher dans ses propres documents. Ce modèle tient en
+# 1,2 Go, il est sous apache-2.0, et il partage l'architecture Qwen3 que `mlx-lm`
+# charge déjà : aucun environnement de plus.
+#
+# POURQUOI LES POIDS D'ORIGINE ET NON UNE CONVERSION. Le dépôt de Qwen est en
+# bf16 et `mlx-lm` le lit tel quel ; à 0,6 milliard de paramètres, quantifier
+# économiserait quelques centaines de mégaoctets pour un écart de vecteurs
+# qu'il faudrait mesurer. Un seul jeu de poids, celui que la fiche décrit.
+id: qwen3-embedding-0.6b
+name: Qwen3-Embedding 0.6B (empreinte sémantique)
+capability: text-embed
+family: qwen3-embedding
+vendor: Alibaba Qwen
+license: apache-2.0
+license_class: permissive
+status: candidate
+
+notes: >
+  Un encodeur, pas un moteur de recherche : des vecteurs par job, et le cosinus
+  d'une requête avec chaque passage quand on lui en donne une. Retrouver dans un
+  corpus entier demande l'index que le parc n'a pas encore.
+
+  Agrégation par le dernier jeton, consigne préfixée à la requête seule — c'est
+  la convention de la fiche, et l'adaptateur la reproduit plutôt que de la
+  supposer.
+
+links:
+  homepage: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B
+  paper: https://arxiv.org/abs/2506.05176
+  code: https://github.com/QwenLM/Qwen3-Embedding
+
+variants:
+  - id: bf16
+    quantization: bf16
+    tier: hot
+    runtime: mlx-lm
+    source:
+      kind: huggingface
+      repo: Qwen/Qwen3-Embedding-0.6B
+      revision: "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"   # 2026-11-28
+      allow_patterns: ["config.json", "generation_config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json", "vocab.json", "merges.txt"]
+    defaults:
+      instruction: "Given a web search query, retrieve relevant passages that answer the query"
+    options:
+      # Le jeton sur lequel on agrège, et le gabarit de la requête : la
+      # convention de la fiche, nommée ici plutôt que supposée par l'adaptateur.
+      # Sans espace après « Query: » — une espace de plus change les vecteurs.
+      end_token: "<|endoftext|>"
+      query_template: "Instruct: {instruction}\nQuery:{text}"
+    profile:
+      disk_bytes: 1207469357
+      peak_unified_memory_bytes: 1270403272
+      warmup_ms: 1437
+      latency_ms_p50: 139
+      throughput: "1 sortie / 0.2 s"
+      measured_on: "Mac17,4 24 Gio / macOS 26.6.2 / mlx 0.32.1 / mlx-lm 0.29.1"
+      measured_at: "2026-11-28"
+      harness_version: "0.3.0"

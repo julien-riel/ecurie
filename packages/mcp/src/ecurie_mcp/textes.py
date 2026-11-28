@@ -369,7 +369,7 @@ META_TEXTES: dict[str, dict] = {
         "title": "Run any capability",
         "description": (
             "Run a capability that has no dedicated tool, by its contract id. The escape "
-            "hatch for the 29 experimental contracts: no maintenance promise, and the "
+            "hatch for the experimental contracts: no maintenance promise, and the "
             "input schema is the contract's own. Read it with ecurie_catalog first, "
             'e.g. {"capability": "document-to-text", "input": {"document": "/path/scan.pdf"}}.'
         ),

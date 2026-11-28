@@ -212,6 +212,18 @@ une structure prédite se compare à une structure connue.
 aussi le socle de « trouver toutes les pièces qui ressemblent à celle-ci » et de
 la détection d'anomalies industrielle.
 
+> **Le volet texte est fait le 28 novembre 2026** : `text-embed`
+> (Qwen3-Embedding 0.6B) et `rerank` (Qwen3-Reranker 0.6B), apache-2.0, sur
+> `mlx-lm`. L'index sert donc **cinq** capacités, et la texte est celle dont un
+> agent a le plus besoin : retrouver un paragraphe dans ses propres documents.
+> Restent sans contrat, relevés le même jour : recherche d'images par une
+> phrase (SigLIP 2), bruitages (`text-to-audio`, `video-to-audio`), conversion
+> de voix, vidéo vers vidéo (interpolation, suivi), classification et
+> extraction de texte (GLiNER), `audio-classify`, `audio-to-midi`,
+> `screen-ground`, `tabular-predict`, et `world-simulate` — mesuré à 8 images/s
+> sur M5 avec Waypoint-1.5-360P, et qui demanderait une session à état plutôt
+> qu'un job.
+
 ### Mesure — `image-metrology`
 **GaugeAnything** : segmentation + métrologie → largeur de fissure, diamètre,
 espacement. Sortie chiffrée avec unité, donc un contrat qui doit porter une
